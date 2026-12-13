@@ -21,7 +21,7 @@ Each tenant is an isolated copy of the application, with its own database, secre
 ### 1. Review the pull request
 
 - **No pull request is merged without passing the tests.** They run when a pull request is opened, when a draft becomes ready for review, and again on every new commit. A draft does not run them and cannot be merged.
-- The checks are format, lint, types, unit, API and browser tests, and the build. Branch protection on `main` requires their combined result, `tests-passed`, on the latest commit, with the branch up to date with `main`, and nobody can bypass it.
+- The checks are format, lint, types, unit, API and browser tests, and the build. Branch protection on `main`, which is not turned on yet, will require their combined result, `tests-passed`, on the latest commit, with the branch up to date with `main`, and nobody will be able to bypass it.
 - An AI reviewer integrated with GitHub comments on the change. It advises and never approves.
 - One developer, other than the author, approves.
 
@@ -82,7 +82,7 @@ Browser ──→ CloudFront ──┤
 
 ## Before the first production release
 
-- Turn on branch protection for `main` when the repository is on GitHub. Until then the tests run, but nothing stops a merge.
+- Turn on branch protection for `main`. Until then the tests run, but nothing stops a merge.
 - Write the Dockerfile of the API, the Kubernetes manifests, the Terraform code and the three actions (QA, freeze, production).
 - Split `/api/health`. It checks the database, so it suits readiness. As a liveness check it would restart healthy containers during a database outage.
 - Connect to PostgreSQL over TLS. The configuration has no option for it yet.
