@@ -1,0 +1,48 @@
+# Write-up
+
+## 1. AI tools and workflow
+
+- Claude Code (Opus 5.5) for design, code, tests and docs.
+- Design before code: I had it interview me in rounds. It asked numbered questions with a recommendation for each, and I accepted, changed or redirected them.
+- Four stages (skeleton, API, web app, closing), each ending with every check green, a summary and a commit. I approved each stage before the next one.
+
+## 2. A moment where AI saved time
+
+> DRAFT, rewrite in your own words.
+
+- **Prompt:** the exercise, my stack, the folder-structure guide and the instruction to question me before building.
+- **Result:** two rounds of questions that found gaps in the exercise before any code. "On track" is undefined, and the sample data has planned actions whose start year has passed.
+- **Why it was good:** the rule was settled on paper, with Greenville's expected numbers, and those numbers became the first test.
+
+## 3. A moment where I corrected the AI
+
+> DRAFT, rewrite in your own words.
+
+- **What it proposed:** its own `ActionExtractor` interface with a fake implementation around the LLM.
+- **How I caught it:** I knew that NestJS had published an official AI module, and I sent it the documentation.
+- **What we did instead:** used `@nestjs/ai`, which already has structured output, retries and a fake model for tests. The custom layer was never written.
+
+## 4. Session structure
+
+- Context up front: the exercise, the stack, the structure I wanted and CityCatalyst as a reference.
+- [AGENTS.md](AGENTS.md) holds the product rules and conventions, [CONTEXT.md](CONTEXT.md) the vocabulary and [docs/adr](docs/adr) the decisions that a reader would question.
+- The AI verified its own work with tests, a real database, a real browser and three calls to the real model.
+
+## 5. Dependencies and stack
+
+- **NestJS, TypeORM, PostgreSQL:** the feature modules match the domain, and the data is relational. Fastify replaces Express at no cost.
+- **React and Vite instead of Next.js:** an admin tool and a small dashboard do not need server rendering.
+- **TanStack Query and React Hook Form:** they cover server and form state, so there is no global store.
+- **Claude Haiku:** the extraction is short and well defined. It answered in under 2 seconds.
+- **ESLint instead of the oxlint that the templates now include:** typed rules and a mature ecosystem. This keeps TypeScript on 6.0 until `typescript-eslint` supports 7.
+
+## 6. With more time
+
+- **First:** rate limits, accounts with permissions for each city, and an audit log.
+- **Import:** several actions from one document, with the source sentence shown beside each field, and an evaluation set for the prompt.
+- **Projection:** emissions growth, actions that ramp up over time, and the uncertainty of planned actions.
+- **As a product:** reuse CityCatalyst's inventories as the baseline instead of typing it.
+
+## 7. Deployment
+
+See the [deployment plan](docs/deployment-plan.md).

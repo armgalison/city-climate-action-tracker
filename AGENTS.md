@@ -4,6 +4,8 @@ City Admins maintain cities and their climate actions. Public Viewers follow eac
 
 npm workspaces: `backend/` (NestJS 12, Fastify, TypeORM, PostgreSQL), `frontend/` (React, Vite, React Router, Tailwind, i18next), `e2e/` (Playwright). `database/` holds the Docker Compose file.
 
+`docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers and the session cookie. Read the relevant one before changing any of them.
+
 Before naming anything in the domain, read `CONTEXT.md`: code, API and UI use its terms. To run or reset the database, read `database/README.md`.
 
 ## Language
@@ -69,6 +71,7 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 - Feature-based structure: `features/<name>/{components,hooks,services,types}` with a public `index.ts`. Create a folder when it gets its first file.
 - `test/renderApp.tsx` renders the whole app on a fake API. Prefer page tests with it over tests of single components.
 - Show a query through `QueryView` and a failed request through `ErrorAlert`.
+- End-to-end tests run on ports and a database of their own. Create a city for each test that writes, and answer `/api/action-drafts` with `page.route`.
 - Green and red mean on track and off track only. Every chart mark uses the `series` color.
 - `components/ui/` is generic; `components/shared/` knows this app; `pages/` only compose features.
 - Components never fetch: component → hook (TanStack Query) → service → `apiClient`.

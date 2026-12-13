@@ -14,7 +14,8 @@
     "migration:run": "npm run build && typeorm migration:run -d dist/database/data-source.js",
     "migration:revert": "npm run build && typeorm migration:revert -d dist/database/data-source.js",
     "test:api": "vitest run --config vitest.config.api.ts",
-    "seed": "npm run build && node dist/database/run-seed.js"
+    "seed": "npm run build && node dist/database/run-seed.js",
+    "start:e2e": "npm run build && node dist/database/recreate-test-database.js && typeorm migration:run -d dist/database/data-source.js && node dist/database/run-seed.js && node dist/main.js"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.120",

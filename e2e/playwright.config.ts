@@ -1,35 +1,39 @@
-import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+import { ADMIN } from './tests/admin.js';
 
-const envFile = '../.env';
-if (existsSync(envFile)) process.loadEnvFile(envFile);
-
-const apiPort = process.env.API_PORT ?? '3333';
+// Own ports and database, so the tests never touch a running development app.
+const API_PORT = '3433';
+const WEB_URL = 'http://localhost:5273';
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
   testDir: './tests',
+  fullyParallel: true,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: {
-    baseURL: 'http://localhost:5173',
-    trace: 'retain-on-failure',
-  },
+  use: { baseURL: WEB_URL, trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  // Starts both apps, or reuses the ones already running locally.
   webServer: [
     {
-      command: 'npm run dev:api',
+      // Recreates, migrates and seeds the database before it starts.
+      command: 'npm run start:e2e -w backend',
       cwd: '..',
-      url: `http://localhost:${apiPort}/api/health`,
-      reuseExistingServer: !isCI,
+      url: `http://localhost:${API_PORT}/api/health`,
+      env: {
+        API_PORT,
+        DB_NAME: 'climate_tracker_e2e_test',
+        ADMIN_EMAIL: ADMIN.email,
+        ADMIN_PASSWORD: ADMIN.password,
+        // The tests answer for the LLM. Without a key it cannot be called by mistake.
+        ANTHROPIC_API_KEY: '',
+      },
     },
     {
-      command: 'npm run dev:web',
+      command: 'npm run dev -w frontend -- --port 5273',
       cwd: '..',
-      url: 'http://localhost:5173',
-      reuseExistingServer: !isCI,
+      url: WEB_URL,
+      env: { API_PORT },
     },
   ],
 });

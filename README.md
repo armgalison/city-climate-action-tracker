@@ -2,8 +2,6 @@
 
 A web app where a city's climate team manages its climate actions and the public follows progress toward net zero.
 
-> **Status:** feature complete. The write-up and the end-to-end tests of the user flows are still to come.
-
 ## Requirements
 
 - Node.js 22 or later (developed on 24)
@@ -37,9 +35,10 @@ npm run typecheck
 npm test
 npm run build
 
-npm run test:api                  # needs the database running, uses its own test database
+# These need the database running. They use their own databases, never yours.
+npm run test:api
 npx playwright install chromium   # first time only
-npm run test:e2e                  # needs the database running
+npm run test:e2e
 ```
 
 ## API
@@ -67,4 +66,4 @@ All paths start with `/api`. Reading is public; the other routes need the sessio
 | `e2e/`      | Playwright tests                                           |
 | `database/` | Docker Compose file and [instructions](database/README.md) |
 
-[CONTEXT.md](CONTEXT.md) defines the domain terms. [AGENTS.md](AGENTS.md) holds the conventions and product rules.
+[WRITEUP.md](WRITEUP.md) describes the workflow and the [deployment plan](docs/deployment-plan.md). [docs/adr](docs/adr) explains the decisions that may surprise you. [CONTEXT.md](CONTEXT.md) defines the domain terms. [AGENTS.md](AGENTS.md) holds the conventions and product rules.
