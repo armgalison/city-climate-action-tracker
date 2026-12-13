@@ -35,9 +35,9 @@
 - **React and Vite instead of Next.js:** an admin tool and a small dashboard do not need server rendering.
 - **TanStack Query and React Hook Form:** they cover server and form state, so there is no global store.
 - **Claude Haiku:** the extraction is short and well defined. It answered in under 2 seconds.
-- **oxlint instead of ESLint:** lint went from 5.2 s to 0.6 s. I also tried TypeScript 7 and went back to 6, because the Nest CLI does not support 7 yet ([ADR 0004](docs/adr/0004-typescript-6-for-the-nest-cli.md)).
+- **oxlint instead of ESLint:** lint went from 5.2 s to 0.6 s. I also tried TypeScript 7 and went back to 6, because the Nest CLI does not support 7 yet.
 - **Swagger:** docs at `/api/docs`, with tests that keep them true to the API.
-- **OpenStreetMap with pigeon-maps, as in CityCatalyst:** no key, and a saved image so that public pages never call the map servers ([ADR 0005](docs/adr/0005-the-city-map-is-an-image-drawn-in-the-browser.md)).
+- **OpenStreetMap with pigeon-maps, as in CityCatalyst:** no key, and a saved image so that public pages never call the map servers ([ADR 0004](docs/adr/0004-the-city-map-is-an-image-drawn-in-the-browser.md)).
 
 ## 6. With more time
 

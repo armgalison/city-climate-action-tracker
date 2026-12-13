@@ -65,7 +65,7 @@ The docs at `/api/docs` describe every field, limit and error, and can call the 
 
 ## Maps
 
-An admin finds a city in OpenStreetMap, frames its map and saves it. The API keeps an image of that map, so public pages make no request to OpenStreetMap. The seeded cities start without a map: add one with "Edit city". [ADR 0005](docs/adr/0005-the-city-map-is-an-image-drawn-in-the-browser.md) explains the design.
+An admin finds a city in OpenStreetMap, frames its map and saves it. The API keeps an image of that map, so public pages make no request to OpenStreetMap. The seeded cities start without a map: add one with "Edit city". [ADR 0004](docs/adr/0004-the-city-map-is-an-image-drawn-in-the-browser.md) explains the design.
 
 The default servers run on donations and have strict policies for [search](https://operations.osmfoundation.org/policies/nominatim/) and for [tiles](https://operations.osmfoundation.org/policies/tiles/). In short: at most one search per second for the whole application, no search while typing, an identifying user agent, visible credit, and no bulk download. They give no guarantee of service. Whoever runs this application is responsible for following them.
 
