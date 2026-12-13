@@ -2,6 +2,18 @@
 
 A web app where a city's climate team manages its climate actions and the public follows progress toward net zero.
 
+![A City Admin signs in, creates a city with its map and adds two climate actions. The public page then shows the city on track.](docs/images/demo.gif)
+
+The emissions and actions in the demo are invented. Map © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+
+## Default sign-in
+
+| Email               | Password        |
+| ------------------- | --------------- |
+| `admin@example.com` | `climate-admin` |
+
+`npm run db:seed` creates this City Admin. It is for local use only: to change it, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` before you run the seed. The public pages need no sign-in.
+
 ## Run it for the first time
 
 You need:
@@ -50,7 +62,7 @@ Run every command from the root of the repository.
    npm run dev
    ```
 
-7. **Check that it works.** Open http://localhost:5173: Greenville is off track and Exampleville is on track. Then choose **City Admin** and sign in with `admin@example.com` and `climate-admin`.
+7. **Check that it works.** Open http://localhost:5173: Greenville is off track and Exampleville is on track. Then choose **City Admin** and sign in with the [default account](#default-sign-in).
 
 | Address                        | What it is           |
 | ------------------------------ | -------------------- |
