@@ -2,9 +2,9 @@
 
 A web app where a city's climate team manages its climate actions and the public follows progress toward net zero.
 
-![A City Admin signs in, creates a city with its map and adds two climate actions. The public page then shows the city on track.](docs/images/demo.gif)
+![A City Admin signs in, creates a city with its map, adds one climate action by hand and imports another from a text. The public page then shows the city on track.](docs/images/demo.gif)
 
-The emissions and actions in the demo are invented. Map © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+The emissions and actions in the demo are invented. The import is a real answer of the model: the text gives no reduction, so that field stays empty for the admin. Map © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 
 ## Default sign-in
 
