@@ -4,7 +4,7 @@ City Admins maintain cities and their climate actions. Public Viewers follow eac
 
 npm workspaces: `backend/` (NestJS 12, Fastify, TypeORM, PostgreSQL), `frontend/` (React, Vite, React Router, Tailwind, i18next), `e2e/` (Playwright). `database/` holds the Docker Compose file.
 
-`docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers, the session cookie, the build without the Nest CLI and the city map. Read the relevant one before changing any of them.
+`docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers, the session cookie, TypeScript 6 and the city map. Read the relevant one before changing any of them.
 
 Before naming anything in the domain, read `CONTEXT.md`: code, API and UI use its terms. To run or reset the database, read `database/README.md`.
 
@@ -68,7 +68,7 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 - `class-validator` validates HTTP DTOs. Zod validates the LLM output and the environment.
 - Every schema change is a migration: `npm run migration:generate -w backend -- src/database/migrations/<Name>`. The TypeORM CLI reads the compiled `dist/`, so use the npm scripts, which build first. List each new entity and migration in `database/data-source-options.ts`.
 - Every route needs a session unless it is marked `@Public()`.
-- Document each route for `/api/docs`: `@ApiOperation`, the success type and `@ApiErrors`. There is no CLI plugin, so each field of a DTO or response needs `@ApiProperty`. `test/openapi.api-spec.ts` fails when a route has no docs.
+- Document each route for `/api/docs`: `@ApiOperation`, the success type and `@ApiErrors`. The Swagger CLI plugin is off, because the tests do not compile through the Nest CLI, so each field of a DTO or response needs `@ApiProperty`. `test/openapi.api-spec.ts` fails when a route has no docs.
 - An error that the UI explains to the user has a code from `shared/errors/api-errors.ts`.
 - `test/` boots the whole API against PostgreSQL, in a database that it drops and recreates. The year is pinned to 2026.
 - Call the LLM with `AiService` from `@nestjs/ai`. Tests use `FakeModel` from `@nestjs/ai/testing`; a running app never uses a fake.
@@ -89,6 +89,5 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 
 ## Gotchas
 
-- `@nestjs/swagger` accepts only TypeScript 5 and 6 as a peer, for its CLI plugin. The `overrides` in `package.json` let it install; see ADR 0004.
-- TypeScript 7 has no JavaScript compiler API, so a tool that needs one (`typescript-eslint`, the Nest CLI) does not work here. The backend builds with `tsc`. See ADR 0004.
+- TypeScript stays on 6.0: the Nest CLI and `@nestjs/swagger` do not support 7 yet. See ADR 0004.
 - If `/api` answers something odd, another program may own `API_PORT`. Change it in `.env`.
