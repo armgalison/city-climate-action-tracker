@@ -4,7 +4,7 @@ City Admins maintain cities and their climate actions. Public Viewers follow eac
 
 npm workspaces: `backend/` (NestJS 12, Fastify, TypeORM, PostgreSQL), `frontend/` (React, Vite, React Router, Tailwind, i18next), `e2e/` (Playwright). `database/` holds the Docker Compose file.
 
-`docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers and the session cookie. Read the relevant one before changing any of them.
+`docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers, the session cookie and the build without the Nest CLI. Read the relevant one before changing any of them.
 
 Before naming anything in the domain, read `CONTEXT.md`: code, API and UI use its terms. To run or reset the database, read `database/README.md`.
 
@@ -82,5 +82,5 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 
 ## Gotchas
 
-- TypeScript stays on 6.0: `typescript-eslint` does not support 7 yet.
+- TypeScript 7 has no JavaScript compiler API, so a tool that needs one (`typescript-eslint`, the Nest CLI) does not work here. The backend builds with `tsc`. See ADR 0004.
 - If `/api` answers something odd, another program may own `API_PORT`. Change it in `.env`.
