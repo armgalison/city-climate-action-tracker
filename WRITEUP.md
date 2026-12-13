@@ -5,6 +5,7 @@
 - Claude Code (Opus 5.5) for design, code, tests and docs.
 - Design before code: I had it interview me in rounds. It asked numbered questions with a recommendation for each, and I accepted, changed or redirected them.
 - Four stages (skeleton, API, web app, closing), each ending with every check green, a summary and a commit. I approved each stage before the next one.
+- A second round after my review: TypeScript 7 with oxlint, Swagger, and a map for each city.
 
 ## 2. A moment where AI saved time
 
@@ -34,13 +35,16 @@
 - **React and Vite instead of Next.js:** an admin tool and a small dashboard do not need server rendering.
 - **TanStack Query and React Hook Form:** they cover server and form state, so there is no global store.
 - **Claude Haiku:** the extraction is short and well defined. It answered in under 2 seconds.
-- **ESLint instead of the oxlint that the templates now include:** typed rules and a mature ecosystem. This keeps TypeScript on 6.0 until `typescript-eslint` supports 7.
+- **TypeScript 7 and oxlint:** type check from 3.6 s to 0.65 s, lint from 5.2 s to 0.57 s. The cost is the Nest CLI, which does not support 7 yet ([ADR 0004](docs/adr/0004-typescript-7-without-the-nest-cli.md)).
+- **Swagger:** docs at `/api/docs`, with tests that keep them true to the API.
+- **OpenStreetMap with pigeon-maps, as in CityCatalyst:** no key, and a saved image so that public pages never call the map servers ([ADR 0005](docs/adr/0005-the-city-map-is-an-image-drawn-in-the-browser.md)).
 
 ## 6. With more time
 
 - **First:** rate limits, accounts with permissions for each city, and an audit log.
 - **Import:** several actions from one document, with the source sentence shown beside each field, and an evaluation set for the prompt.
 - **Projection:** emissions growth, actions that ramp up over time, and the uncertainty of planned actions.
+- **Maps:** a provider with a service agreement.
 - **As a product:** reuse CityCatalyst's inventories as the baseline instead of typing it.
 
 ## 7. Deployment

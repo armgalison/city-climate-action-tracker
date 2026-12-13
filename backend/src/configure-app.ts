@@ -4,6 +4,7 @@ import {
   FastifyAdapter,
   type NestFastifyApplication,
 } from '@nestjs/platform-fastify';
+import { setupOpenApi } from './core/openapi/openapi.js';
 import { MAX_MAP_BYTES } from './modules/cities/map-image.js';
 
 /** Room for a map image, which base64 makes a third larger, and the other fields. */
@@ -23,5 +24,6 @@ export async function configureApp(app: NestFastifyApplication) {
       transform: true,
     }),
   );
+  setupOpenApi(app);
   app.enableShutdownHooks();
 }

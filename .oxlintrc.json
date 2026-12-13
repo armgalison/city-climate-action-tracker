@@ -30,7 +30,13 @@
       }
     ],
     "vitest/require-mock-type-parameters": "off",
-    "typescript/no-misused-spread": "off"
+    "typescript/no-misused-spread": "off",
+    "vitest/valid-expect": [
+      "error",
+      {
+        "maxArgs": 2
+      }
+    ]
   },
   "overrides": [
     {

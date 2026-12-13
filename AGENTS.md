@@ -4,7 +4,7 @@ City Admins maintain cities and their climate actions. Public Viewers follow eac
 
 npm workspaces: `backend/` (NestJS 12, Fastify, TypeORM, PostgreSQL), `frontend/` (React, Vite, React Router, Tailwind, i18next), `e2e/` (Playwright). `database/` holds the Docker Compose file.
 
-`docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers, the session cookie and the build without the Nest CLI. Read the relevant one before changing any of them.
+`docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers, the session cookie, the build without the Nest CLI and the city map. Read the relevant one before changing any of them.
 
 Before naming anything in the domain, read `CONTEXT.md`: code, API and UI use its terms. To run or reset the database, read `database/README.md`.
 
@@ -48,7 +48,13 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 - A fact missing from the text stays `null` and the form highlights it. The model never estimates a number.
 - Without `ANTHROPIC_API_KEY` the app runs, and only the import reports that it is unavailable.
 
-**Routes**: `/` (cities), `/cities/:slug` (dashboard), `/login`, `/admin/cities`, `/admin/cities/:slug`.
+**Maps**
+
+- The admin finds the city in OpenStreetMap and frames it. An image of that view is saved with the city, and the public list and the city pages show it.
+- A map is optional: a city can be saved without one when the search is down, and the UI shows a placeholder.
+- Follow the [search](https://operations.osmfoundation.org/policies/nominatim/) and [tile](https://operations.osmfoundation.org/policies/tiles/) policies: search only on request, never while the person types; fetch only the tiles on the screen; keep the credit visible.
+
+**Routes**: `/` (cities), `/cities/:slug` (dashboard), `/login`, `/admin/cities`, `/admin/new-city`, `/admin/cities/:slug`, `/admin/cities/:slug/edit`.
 
 **Seed**: the admin (credentials from the environment), Greenville from the exercise (off track) and a clearly fictional city that is on track.
 
@@ -62,6 +68,7 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 - `class-validator` validates HTTP DTOs. Zod validates the LLM output and the environment.
 - Every schema change is a migration: `npm run migration:generate -w backend -- src/database/migrations/<Name>`. The TypeORM CLI reads the compiled `dist/`, so use the npm scripts, which build first. List each new entity and migration in `database/data-source-options.ts`.
 - Every route needs a session unless it is marked `@Public()`.
+- Document each route for `/api/docs`: `@ApiOperation`, the success type and `@ApiErrors`. There is no CLI plugin, so each field of a DTO or response needs `@ApiProperty`. `test/openapi.api-spec.ts` fails when a route has no docs.
 - An error that the UI explains to the user has a code from `shared/errors/api-errors.ts`.
 - `test/` boots the whole API against PostgreSQL, in a database that it drops and recreates. The year is pinned to 2026.
 - Call the LLM with `AiService` from `@nestjs/ai`. Tests use `FakeModel` from `@nestjs/ai/testing`; a running app never uses a fake.
@@ -71,7 +78,7 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 - Feature-based structure: `features/<name>/{components,hooks,services,types}` with a public `index.ts`. Create a folder when it gets its first file.
 - `test/renderApp.tsx` renders the whole app on a fake API. Prefer page tests with it over tests of single components.
 - Show a query through `QueryView` and a failed request through `ErrorAlert`.
-- End-to-end tests run on ports and a database of their own. Create a city for each test that writes, and answer `/api/action-drafts` with `page.route`.
+- End-to-end tests run on ports and a database of their own. Create a city for each test that writes, and answer `/api/action-drafts`, `/api/places` and the map tiles with `page.route`. No test calls OpenStreetMap.
 - Green and red mean on track and off track only. Every chart mark uses the `series` color.
 - `components/ui/` is generic; `components/shared/` knows this app; `pages/` only compose features.
 - Components never fetch: component → hook (TanStack Query) → service → `apiClient`.
@@ -82,5 +89,6 @@ These are agreed with the project owner. The API enforces them; the forms repeat
 
 ## Gotchas
 
+- `@nestjs/swagger` accepts only TypeScript 5 and 6 as a peer, for its CLI plugin. The `overrides` in `package.json` let it install; see ADR 0004.
 - TypeScript 7 has no JavaScript compiler API, so a tool that needs one (`typescript-eslint`, the Nest CLI) does not work here. The backend builds with `tsc`. See ADR 0004.
 - If `/api` answers something odd, another program may own `API_PORT`. Change it in `.env`.

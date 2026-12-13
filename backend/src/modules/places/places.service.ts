@@ -2,7 +2,8 @@ import { BadGatewayException, Injectable, Logger } from '@nestjs/common';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { EnvService } from '../../core/config/env.service.js';
 import { apiError } from '../../shared/errors/api-errors.js';
-import { parsePlaces, type Place } from './nominatim.js';
+import { parsePlaces } from './nominatim.js';
+import type { Place } from './place.js';
 
 const REQUEST_INTERVAL_MS = 1000;
 const REQUEST_TIMEOUT_MS = 10_000;

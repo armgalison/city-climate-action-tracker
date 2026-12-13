@@ -14,6 +14,7 @@ The lint comparison is not rule for rule: both run the typed safety rules and th
 
 ## Consequences
 
+- `@nestjs/swagger` names TypeScript 5 or 6 as an optional peer, and only its CLI plugin imports it. An entry in `overrides` lets npm install it next to TypeScript 7. `npm ls` still reports the peer as invalid. Remove the entry when the package accepts 7.
 - There is no `nest generate`, and no Nest CLI plugin. The OpenAPI decorators are therefore written by hand.
 - `npm run dev` in the backend is `tsc --watch` next to `node --watch`.
 - The Nest CLI can come back when it supports TypeScript 7.

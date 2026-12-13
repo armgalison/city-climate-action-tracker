@@ -31,6 +31,8 @@ GitHub Actions signs in to AWS with OIDC.
 - Limit login attempts and imports, by address and by account. Both are unlimited today, and each import costs money.
 - Split `/api/health`: it checks the database, so it suits readiness. As a liveness check it would restart healthy pods during a database outage.
 - Connect to PostgreSQL over TLS. The configuration has no option for it yet.
+- Choose a map provider with a service agreement, or host Nominatim and the tiles, and set `NOMINATIM_URL` and `VITE_TILE_URL`. The public servers of OpenStreetMap allow one search per second for the whole application, and the API enforces that in each process, so two pods could already exceed it.
+- Decide whether `/api/docs` stays public. It reveals no secrets, but production may not need it.
 - Replace the seeded admin with real accounts or the organization's single sign-on.
 - Generate `JWT_SECRET` for each environment and set `NODE_ENV=production`, which makes the cookie `Secure`.
 
@@ -42,9 +44,10 @@ GitHub Actions signs in to AWS with OIDC.
 
 ## Growth
 
-| When                                  | Then                                                                |
-| ------------------------------------- | ------------------------------------------------------------------- |
-| Cities manage their own data          | Permissions for each city, and an audit log of changes              |
-| Whole documents are imported          | Store files in S3 and extract in a queue with workers               |
-| Public traffic grows                  | Cache the public reads in the CDN and store the calculated progress |
-| The projection must be more realistic | Growth rates and inventories from CityCatalyst's Global API         |
+| When                                  | Then                                                                  |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| Cities manage their own data          | Permissions for each city, and an audit log of changes                |
+| Whole documents are imported          | Store files in S3 and extract in a queue with workers                 |
+| Many cities have maps                 | Move the map images from PostgreSQL to S3 and serve them from the CDN |
+| Public traffic grows                  | Cache the public reads in the CDN and store the calculated progress   |
+| The projection must be more realistic | Growth rates and inventories from CityCatalyst's Global API           |

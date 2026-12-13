@@ -5,6 +5,8 @@ import {
   STATUSES,
 } from '../climate-actions/climate-action.types.js';
 
+import type { Progress } from './progress.js';
+
 type ActionInput = {
   sector: Sector;
   status: Status;
@@ -19,13 +21,12 @@ type ProgressInput = {
   actions: ActionInput[];
 };
 
-/** All amounts are tons of CO2 per year. The terms are defined in CONTEXT.md. */
 export function calculateProgress({
   baselineEmissions,
   targetYear,
   currentYear,
   actions,
-}: ProgressInput) {
+}: ProgressInput): Progress {
   const projectedEmissions = (year: number) =>
     Math.max(
       0,
