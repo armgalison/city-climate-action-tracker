@@ -8,7 +8,10 @@ test('a Public Viewer follows the progress of a city', async ({ page }) => {
 
   await page.getByRole('link', { name: /Greenville.*Off track/s }).click();
 
-  await expect(page.getByRole('heading', { name: 'Greenville' })).toBeVisible();
+  // The list has a heading with this name too, so wait for the one of the page.
+  await expect(
+    page.getByRole('heading', { name: 'Greenville', level: 1 }),
+  ).toBeVisible();
   await expect(page.getByText('Off track')).toBeVisible();
   await expect(page.getByText('25.6% of the baseline')).toBeVisible();
   await expect(page.getByText('Baseline: 500,000 t/year')).toBeVisible();
