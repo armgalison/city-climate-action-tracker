@@ -1,6 +1,17 @@
 {
   "appName": "Monitor de Ações Climáticas",
   "language": "Idioma",
+  "common": {
+    "loading": "Carregando…",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "choose": "Escolha…"
+  },
+  "units": {
+    "tonsPerYear": "{{value}} t/ano"
+  },
   "home": {
     "title": "Progresso climático das cidades",
     "description": "Acompanhe como as cidades reduzem suas emissões rumo à neutralidade de carbono."
@@ -8,5 +19,106 @@
   "notFound": {
     "title": "Página não encontrada",
     "backHome": "Voltar à página inicial"
+  },
+  "login": {
+    "title": "Acesso da equipe climática",
+    "email": "E-mail",
+    "password": "Senha",
+    "submit": "Entrar"
+  },
+  "admin": {
+    "area": "Equipe climática",
+    "cities": "Gerenciar cidades",
+    "signOut": "Sair",
+    "viewPublicPage": "Ver a página pública"
+  },
+  "city": {
+    "all": "Todas as cidades",
+    "empty": "Ainda não há cidades.",
+    "add": "Adicionar cidade",
+    "edit": "Editar cidade",
+    "name": "Nome",
+    "baselineEmissions": "Emissões de base",
+    "baselineEmissionsWithUnit": "Emissões de base (t CO₂/ano)",
+    "targetYear": "Ano-alvo",
+    "netZeroTarget": "Ano-alvo da neutralidade",
+    "summary": "Base: {{baseline}} · Neutralidade até {{year}}"
+  },
+  "action": {
+    "plural": "Ações climáticas",
+    "empty": "Ainda não há ações climáticas.",
+    "add": "Adicionar ação",
+    "edit": "Editar ação",
+    "delete": "Excluir ação",
+    "editNamed": "Editar {{title}}",
+    "deleteNamed": "Excluir {{title}}",
+    "deleteConfirm": "Excluir “{{title}}”? Não é possível desfazer.",
+    "controls": "Editar ou excluir",
+    "title": "Título",
+    "sector": "Setor",
+    "status": "Situação",
+    "startYear": "Ano de início",
+    "annualReduction": "Redução de CO₂",
+    "annualReductionWithUnit": "Redução de CO₂ (t/ano)"
+  },
+  "sector": {
+    "transport": "Transporte",
+    "energy": "Energia",
+    "buildings": "Edificações",
+    "waste": "Resíduos",
+    "land_use": "Uso do solo"
+  },
+  "status": {
+    "planned": "Planejada",
+    "in_progress": "Em andamento",
+    "completed": "Concluída"
+  },
+  "import": {
+    "title": "Importar de texto",
+    "text": "Texto que descreve a ação",
+    "placeholder": "Cole um parágrafo de um documento ou de uma ata de reunião.",
+    "extract": "Extrair ação",
+    "extracting": "Extraindo…",
+    "review": "Confira cada campo com o texto. Nada é salvo até você escolher Salvar.",
+    "notInText": "Não encontrado no texto. Preencha."
+  },
+  "progress": {
+    "onTrack": "No caminho certo",
+    "offTrack": "Fora do caminho",
+    "onTrackDetail": "Se todas as ações seguirem o plano, a cidade chega à neutralidade até {{year}}.",
+    "offTrackDetail": "Mesmo que todas as ações sigam o plano, a cidade ainda emitiria {{gap}} em {{year}}.",
+    "totalReduction": "Reduções estimadas, todas as ações",
+    "shareOfBaseline": "{{share}} das emissões de base",
+    "projection": "Emissões projetadas por ano",
+    "projectionHint": "Emissões de base menos as reduções das ações vigentes em cada ano. Ações planejadas contam, no mínimo, a partir do próximo ano. Não inclui crescimento das emissões.",
+    "projectedEmissions": "Emissões projetadas",
+    "baselineLine": "Base: {{value}}",
+    "bySector": "Reduções por setor",
+    "byStatus": "Reduções por situação",
+    "showTable": "Mostrar como tabela",
+    "year": "Ano"
+  },
+  "validation": {
+    "required": "Obrigatório",
+    "tooLong": "O texto é longo demais",
+    "email": "Informe um e-mail válido",
+    "wholeNumber": "Informe um número inteiro",
+    "positive": "Deve ser maior que zero",
+    "tooLarge": "O número é grande demais",
+    "year": "Informe um ano entre 1990 e 2100",
+    "futureYear": "Deve ser posterior ao ano atual",
+    "completedInFuture": "Uma ação concluída não pode começar no futuro"
+  },
+  "errors": {
+    "NETWORK": "Não foi possível acessar o servidor. Verifique sua conexão e tente de novo.",
+    "UNEXPECTED": "Algo deu errado. Tente de novo.",
+    "NOT_FOUND": "Este item não existe ou foi removido.",
+    "SESSION_EXPIRED": "Sua sessão terminou. Entre de novo em outra aba e repita a operação.",
+    "INVALID_CREDENTIALS": "E-mail ou senha incorretos.",
+    "CITY_NAME_TAKEN": "Já existe uma cidade com este nome.",
+    "TARGET_YEAR_NOT_IN_FUTURE": "O ano-alvo deve ser posterior ao ano atual.",
+    "COMPLETED_ACTION_IN_FUTURE": "Uma ação concluída não pode começar no futuro.",
+    "IMPORT_UNAVAILABLE": "A importação não está disponível porque nenhuma chave de IA foi configurada. Você ainda pode adicionar a ação manualmente.",
+    "IMPORT_FAILED": "Não foi possível ler o texto agora. Tente de novo ou adicione a ação manualmente."
   }
 }

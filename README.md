@@ -2,7 +2,7 @@
 
 A web app where a city's climate team manages its climate actions and the public follows progress toward net zero.
 
-> **Status:** the API is complete. The web app is still a shell.
+> **Status:** feature complete. The write-up and the end-to-end tests of the user flows are still to come.
 
 ## Requirements
 

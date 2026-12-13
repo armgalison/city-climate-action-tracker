@@ -16,7 +16,7 @@ Write everything in English: code, comments, docs, commits and test names. Portu
 
 ## Product rules
 
-These are agreed with the project owner. The API enforces them; the web app is not built yet.
+These are agreed with the project owner. The API enforces them; the forms repeat the validation for quick feedback.
 
 **Progress**
 
@@ -67,6 +67,9 @@ These are agreed with the project owner. The API enforces them; the web app is n
 ## Frontend
 
 - Feature-based structure: `features/<name>/{components,hooks,services,types}` with a public `index.ts`. Create a folder when it gets its first file.
+- `test/renderApp.tsx` renders the whole app on a fake API. Prefer page tests with it over tests of single components.
+- Show a query through `QueryView` and a failed request through `ErrorAlert`.
+- Green and red mean on track and off track only. Every chart mark uses the `series` color.
 - `components/ui/` is generic; `components/shared/` knows this app; `pages/` only compose features.
 - Components never fetch: component → hook (TanStack Query) → service → `apiClient`.
 - Use function declarations, `type` over `interface`, and `@/` imports across folders.

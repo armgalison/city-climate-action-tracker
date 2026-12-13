@@ -1,6 +1,17 @@
 {
   "appName": "City Climate Action Tracker",
   "language": "Language",
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "choose": "Choose…"
+  },
+  "units": {
+    "tonsPerYear": "{{value}} t/year"
+  },
   "home": {
     "title": "City climate progress",
     "description": "Follow how cities are cutting their emissions on the way to net zero."
@@ -8,5 +19,106 @@
   "notFound": {
     "title": "Page not found",
     "backHome": "Back to the home page"
+  },
+  "login": {
+    "title": "City Admin sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in"
+  },
+  "admin": {
+    "area": "City Admin",
+    "cities": "Manage cities",
+    "signOut": "Sign out",
+    "viewPublicPage": "View the public page"
+  },
+  "city": {
+    "all": "All cities",
+    "empty": "There are no cities yet.",
+    "add": "Add a city",
+    "edit": "Edit city",
+    "name": "Name",
+    "baselineEmissions": "Baseline emissions",
+    "baselineEmissionsWithUnit": "Baseline emissions (t CO₂/year)",
+    "targetYear": "Target year",
+    "netZeroTarget": "Net-zero target year",
+    "summary": "Baseline: {{baseline}} · Net zero by {{year}}"
+  },
+  "action": {
+    "plural": "Climate actions",
+    "empty": "There are no climate actions yet.",
+    "add": "Add an action",
+    "edit": "Edit action",
+    "delete": "Delete action",
+    "editNamed": "Edit {{title}}",
+    "deleteNamed": "Delete {{title}}",
+    "deleteConfirm": "Delete “{{title}}”? This cannot be undone.",
+    "controls": "Edit or delete",
+    "title": "Title",
+    "sector": "Sector",
+    "status": "Status",
+    "startYear": "Start year",
+    "annualReduction": "CO₂ reduction",
+    "annualReductionWithUnit": "CO₂ reduction (t/year)"
+  },
+  "sector": {
+    "transport": "Transport",
+    "energy": "Energy",
+    "buildings": "Buildings",
+    "waste": "Waste",
+    "land_use": "Land use"
+  },
+  "status": {
+    "planned": "Planned",
+    "in_progress": "In progress",
+    "completed": "Completed"
+  },
+  "import": {
+    "title": "Import from text",
+    "text": "Text that describes the action",
+    "placeholder": "Paste a paragraph from a policy document or meeting notes.",
+    "extract": "Extract action",
+    "extracting": "Extracting…",
+    "review": "Check every field against the text. Nothing is saved until you select Save.",
+    "notInText": "Not found in the text. Fill it in."
+  },
+  "progress": {
+    "onTrack": "On track",
+    "offTrack": "Off track",
+    "onTrackDetail": "If every action goes as planned, the city reaches net zero by {{year}}.",
+    "offTrackDetail": "Even if every action goes as planned, the city would still emit {{gap}} in {{year}}.",
+    "totalReduction": "Estimated reductions, all actions",
+    "shareOfBaseline": "{{share}} of the baseline",
+    "projection": "Projected emissions per year",
+    "projectionHint": "Baseline minus the reductions of the actions in effect each year. Planned actions count from next year at the earliest. Emissions growth is not included.",
+    "projectedEmissions": "Projected emissions",
+    "baselineLine": "Baseline: {{value}}",
+    "bySector": "Reductions by sector",
+    "byStatus": "Reductions by status",
+    "showTable": "Show as a table",
+    "year": "Year"
+  },
+  "validation": {
+    "required": "Required",
+    "tooLong": "This is too long",
+    "email": "Enter a valid email",
+    "wholeNumber": "Enter a whole number",
+    "positive": "Must be greater than zero",
+    "tooLarge": "This number is too large",
+    "year": "Enter a year from 1990 to 2100",
+    "futureYear": "Must be later than the current year",
+    "completedInFuture": "A completed action cannot start in the future"
+  },
+  "errors": {
+    "NETWORK": "Could not reach the server. Check your connection and try again.",
+    "UNEXPECTED": "Something went wrong. Try again.",
+    "NOT_FOUND": "This does not exist or was removed.",
+    "SESSION_EXPIRED": "Your session has ended. Sign in again in another tab, then retry.",
+    "INVALID_CREDENTIALS": "Wrong email or password.",
+    "CITY_NAME_TAKEN": "There is already a city with this name.",
+    "TARGET_YEAR_NOT_IN_FUTURE": "The target year must be later than the current year.",
+    "COMPLETED_ACTION_IN_FUTURE": "A completed action cannot start in the future.",
+    "IMPORT_UNAVAILABLE": "Import is not available because no AI key is configured. You can still add the action by hand.",
+    "IMPORT_FAILED": "The text could not be read right now. Try again, or add the action by hand."
   }
 }
