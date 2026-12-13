@@ -4,6 +4,7 @@ import { ActionImportModule } from './modules/action-import/action-import.module
 import { AuthModule } from './modules/auth/auth.module.js';
 import { CitiesModule } from './modules/cities/cities.module.js';
 import { ClimateActionsModule } from './modules/climate-actions/climate-actions.module.js';
+import { PlacesModule } from './modules/places/places.module.js';
 import { ProgressModule } from './modules/progress/progress.module.js';
 
 @Module({
@@ -12,6 +13,7 @@ import { ProgressModule } from './modules/progress/progress.module.js';
     AuthModule,
     CitiesModule,
     ClimateActionsModule,
+    PlacesModule,
     ProgressModule,
     ActionImportModule,
   ],

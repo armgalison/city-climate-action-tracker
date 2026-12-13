@@ -16,6 +16,10 @@ it('lists the cities with their verdict', async () => {
   const card = await screen.findByRole('link', { name: /Greenville/ });
   expect(card).toHaveAttribute('href', '/cities/greenville');
   expect(await screen.findByText('Off track')).toBeInTheDocument();
+  expect(screen.getByAltText('Map of Greenville')).toHaveAttribute(
+    'src',
+    '/api/cities/greenville/map?v=abc123',
+  );
 });
 
 it('shows a city that is off track, with its gap and actions', async () => {
@@ -52,6 +56,16 @@ it('translates the page and its numbers', async () => {
   expect(await screen.findByText('Fora do caminho')).toBeInTheDocument();
   expect(screen.getByText('500.000 t/ano')).toBeInTheDocument();
   expect(document.documentElement.lang).toBe('pt-BR');
+});
+
+it('credits OpenStreetMap only when there is a map', async () => {
+  renderApp('/cities/greenville', {
+    ...api,
+    'GET /cities/greenville': { body: { ...greenville, mapVersion: null } },
+  });
+
+  expect(await screen.findByText('No map')).toBeInTheDocument();
+  expect(screen.queryByText('© OpenStreetMap')).not.toBeInTheDocument();
 });
 
 it('explains that a city does not exist', async () => {

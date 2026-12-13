@@ -4,6 +4,15 @@ export const greenville = {
   name: 'Greenville',
   baselineEmissions: 500_000,
   targetYear: 2035,
+  mapVersion: 'abc123',
+};
+
+export const oslo = {
+  id: 'relation/1',
+  name: 'Oslo',
+  displayName: 'Oslo, Norway',
+  bounds: { south: 59.8, north: 60.1, west: 10.4, east: 10.9 },
+  boundary: [],
 };
 
 export const solar = {

@@ -19,4 +19,8 @@ export class City {
 
   @Column({ name: 'target_year', type: 'smallint' })
   targetYear: number;
+
+  /** Changes with the map image. Null when the city has none. */
+  @Column({ name: 'map_version', type: 'varchar', length: 12, nullable: true })
+  mapVersion: string | null;
 }

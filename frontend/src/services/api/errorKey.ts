@@ -1,11 +1,10 @@
-import type en from '@/i18n/locales/en/translation.json';
 import { i18n } from '@/i18n';
 import { ApiError } from './apiClient';
-
-type ErrorKey = `errors.${keyof (typeof en)['errors']}`;
+import { type ErrorKey, TranslatedError } from '@/utils/TranslatedError';
 
 /** The translation key that explains a failed request. */
 export function errorKey(error: Error): ErrorKey {
+  if (error instanceof TranslatedError) return error.key;
   if (!(error instanceof ApiError)) return 'errors.NETWORK';
 
   const { code } = (error.body || {}) as { code?: unknown };

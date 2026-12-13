@@ -42,7 +42,8 @@
     "baselineEmissionsWithUnit": "Emissões de base (t CO₂/ano)",
     "targetYear": "Ano-alvo",
     "netZeroTarget": "Ano-alvo da neutralidade",
-    "summary": "Base: {{baseline}} · Neutralidade até {{year}}"
+    "summary": "Base: {{baseline}} · Neutralidade até {{year}}",
+    "details": "Dados"
   },
   "action": {
     "plural": "Ações climáticas",
@@ -119,6 +120,23 @@
     "TARGET_YEAR_NOT_IN_FUTURE": "O ano-alvo deve ser posterior ao ano atual.",
     "COMPLETED_ACTION_IN_FUTURE": "Uma ação concluída não pode começar no futuro.",
     "IMPORT_UNAVAILABLE": "A importação não está disponível porque nenhuma chave de IA foi configurada. Você ainda pode adicionar a ação manualmente.",
-    "IMPORT_FAILED": "Não foi possível ler o texto agora. Tente de novo ou adicione a ação manualmente."
+    "IMPORT_FAILED": "Não foi possível ler o texto agora. Tente de novo ou adicione a ação manualmente.",
+    "INVALID_MAP_IMAGE": "A imagem do mapa não foi aceita. Escolha a cidade de novo.",
+    "PLACES_UNAVAILABLE": "A busca no mapa não está disponível agora. Tente de novo ou salve a cidade sem mapa.",
+    "MAP_IMAGE_FAILED": "Parte do mapa não carregou, e a imagem não pôde ser salva. Tente de novo."
+  },
+  "map": {
+    "title": "Mapa",
+    "hint": "Encontre a cidade e ajuste o enquadramento. O público verá uma imagem deste mapa.",
+    "search": "Cidade a buscar",
+    "find": "Buscar",
+    "searching": "Buscando…",
+    "choose": "Escolha a cidade correta",
+    "noResults": "Nenhuma cidade encontrada. Confira o nome ou salve a cidade sem mapa.",
+    "frame": "Arraste o mapa ou mude o zoom. A imagem é salva como você a vê.",
+    "wheelZoom": "Segure Ctrl ou ⌘ para dar zoom",
+    "alt": "Mapa de {{name}}",
+    "none": "Sem mapa",
+    "source": "Mapa:"
   }
 }

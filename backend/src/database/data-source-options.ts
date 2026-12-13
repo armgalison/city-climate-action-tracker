@@ -1,8 +1,10 @@
 import type { DataSourceOptions } from 'typeorm';
 import type { Env } from '../core/config/env.js';
 import { AdminUser } from '../modules/auth/entities/admin-user.entity.js';
+import { CityMap } from '../modules/cities/entities/city-map.entity.js';
 import { City } from '../modules/cities/entities/city.entity.js';
 import { ClimateAction } from '../modules/climate-actions/entities/climate-action.entity.js';
+import { CityMap1797189511454 } from './migrations/1797189511454-CityMap.js';
 import { InitialSchema1797186757551 } from './migrations/1797186757551-InitialSchema.js';
 
 type DatabaseEnv = Pick<
@@ -23,8 +25,8 @@ export function buildDataSourceOptions(env: DatabaseEnv): DataSourceOptions {
     username: env.DB_USER,
     password: env.DB_PASSWORD,
     database: env.DB_NAME,
-    entities: [AdminUser, City, ClimateAction],
-    migrations: [InitialSchema1797186757551],
+    entities: [AdminUser, City, CityMap, ClimateAction],
+    migrations: [InitialSchema1797186757551, CityMap1797189511454],
     synchronize: false,
   };
 }

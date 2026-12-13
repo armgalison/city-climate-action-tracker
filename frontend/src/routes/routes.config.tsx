@@ -33,6 +33,18 @@ export const routes: RouteObject[] = [
             }),
           },
           {
+            path: ROUTES.adminNewCity,
+            lazy: async () => ({
+              Component: (await import('@/pages/AdminNewCity')).AdminNewCity,
+            }),
+          },
+          {
+            path: ROUTES.adminEditCity,
+            lazy: async () => ({
+              Component: (await import('@/pages/AdminEditCity')).AdminEditCity,
+            }),
+          },
+          {
             path: ROUTES.adminCity,
             lazy: async () => ({
               Component: (await import('@/pages/AdminCity')).AdminCity,

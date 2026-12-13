@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { generatePath, Link } from 'react-router';
 import { QueryView } from '@/components/shared/QueryView';
 import { ROUTES } from '@/constants/routes.constants';
-import { type City, useCities } from '@/features/cities';
+import { type City, CityMapImage, useCities } from '@/features/cities';
 import { TrackBadge, useProgress } from '@/features/progress';
 import { useFormat } from '@/hooks/useFormat';
 
@@ -44,7 +44,8 @@ function CityCard({ city }: { city: City }) {
       to={generatePath(ROUTES.city, { slug: city.slug })}
       className="block rounded-lg border border-slate-200 bg-white p-6 hover:border-brand"
     >
-      <div className="flex min-h-7 items-center justify-between gap-4">
+      <CityMapImage city={city} />
+      <div className="mt-4 flex min-h-7 items-center justify-between gap-4">
         <h2 className="text-lg font-semibold">{city.name}</h2>
         {progress && (
           <span className="text-sm">

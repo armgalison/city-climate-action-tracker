@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '..', 'API_');
 
   return {
+    envDir: '..',
     plugins: [react(), tailwindcss()],
     resolve: { tsconfigPaths: true },
     server: {

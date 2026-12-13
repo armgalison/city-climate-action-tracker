@@ -8,6 +8,9 @@ globalThis.ResizeObserver ??= class {
   disconnect() {}
 };
 
+// The map library looks up what is under the pointer.
+document.elementFromPoint = () => null;
+
 // jsdom has no modal dialogs. The end-to-end tests cover the real ones.
 Object.assign(HTMLDialogElement.prototype, {
   showModal(this: HTMLDialogElement) {

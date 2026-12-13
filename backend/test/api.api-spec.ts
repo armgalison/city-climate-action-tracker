@@ -90,6 +90,7 @@ describe('API', () => {
       ['PUT', `/cities/greenville/actions/${id}`],
       ['DELETE', `/cities/greenville/actions/${id}`],
       ['POST', '/action-drafts'],
+      ['GET', '/places?q=Oslo'],
     ])('closes %s %s to the public', async (method, url) => {
       expect((await send(method, url, undefined, {})).status).toBe(401);
       expect(
@@ -137,6 +138,41 @@ describe('API', () => {
         status: 400,
         body: { code: 'TARGET_YEAR_NOT_IN_FUTURE' },
       });
+    });
+
+    it('stores the map and serves it to the public', async () => {
+      // The smallest PNG: one transparent pixel.
+      const mapImage =
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+      const mapped = { ...city, name: 'Mapped' };
+      const created = await send('POST', '/cities', { ...mapped, mapImage });
+      expect(created.status).toBe(201);
+      expect(created.body).not.toHaveProperty('mapImage');
+      const { mapVersion } = created.body as { mapVersion: string };
+
+      const map = await app.inject(`/api/cities/mapped/map?v=${mapVersion}`);
+      expect(map.statusCode).toBe(200);
+      expect(map.headers['content-type']).toBe('image/png');
+      expect(map.headers['cache-control']).toContain('immutable');
+      expect(map.rawPayload.toString('base64')).toBe(mapImage);
+
+      // Without an image, an update keeps the map.
+      expect(await send('PUT', '/cities/mapped', mapped)).toMatchObject({
+        body: { mapVersion },
+      });
+    });
+
+    it('accepts only a PNG as the map, and saves nothing otherwise', async () => {
+      const mapImage = Buffer.from('<svg onload="x"/>').toString('base64');
+
+      expect(
+        await send('POST', '/cities', { ...city, name: 'Bad Map', mapImage }),
+      ).toMatchObject({ status: 400, body: { code: 'INVALID_MAP_IMAGE' } });
+      expect((await send('GET', '/cities/bad-map')).status).toBe(404);
+    });
+
+    it('answers 404 for a city without a map', async () => {
+      expect((await send('GET', '/cities/greenville/map')).status).toBe(404);
     });
 
     it.each<object>([

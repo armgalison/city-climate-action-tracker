@@ -1,4 +1,15 @@
-import { Body, Controller, Get, Param, Post, Put } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Put,
+  Query,
+  Res,
+  StreamableFile,
+} from '@nestjs/common';
+import type { FastifyReply } from 'fastify';
 import { Public } from '../auth/public.decorator.js';
 import { CitiesService } from './cities.service.js';
 import { SaveCityDto } from './dto/save-city.dto.js';
@@ -17,6 +28,24 @@ export class CitiesController {
   @Get(':slug')
   findOne(@Param('slug') slug: string) {
     return this.cities.findBySlug(slug);
+  }
+
+  @Public()
+  @Get(':slug/map')
+  async findMap(
+    @Param('slug') slug: string,
+    @Query('v') version: string | undefined,
+    @Res({ passthrough: true }) reply: FastifyReply,
+  ) {
+    const map = await this.cities.findMap(slug);
+    // An address with the current version never changes its content.
+    void reply.header(
+      'Cache-Control',
+      version === map.version
+        ? 'public, max-age=31536000, immutable'
+        : 'no-cache',
+    );
+    return new StreamableFile(map.image, { type: 'image/png' });
   }
 
   @Post()

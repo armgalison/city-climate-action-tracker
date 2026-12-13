@@ -10,7 +10,9 @@ import { QueryFailedError, Repository } from 'typeorm';
 import { ClockService } from '../../shared/clock/clock.service.js';
 import { apiError } from '../../shared/errors/api-errors.js';
 import type { SaveCityDto } from './dto/save-city.dto.js';
+import { CityMap } from './entities/city-map.entity.js';
 import { City } from './entities/city.entity.js';
+import { mapVersion, parseMapImage } from './map-image.js';
 import { slugify } from './slug.js';
 
 const UNIQUE_VIOLATION = '23505';
@@ -19,6 +21,7 @@ const UNIQUE_VIOLATION = '23505';
 export class CitiesService {
   constructor(
     @InjectRepository(City) private readonly cities: Repository<City>,
+    @InjectRepository(CityMap) private readonly maps: Repository<CityMap>,
     private readonly clock: ClockService,
   ) {}
 
@@ -32,11 +35,18 @@ export class CitiesService {
     return city;
   }
 
+  async findMap(slug: string) {
+    const city = await this.findBySlug(slug);
+    const map = await this.maps.findOneBy({ cityId: city.id });
+    if (!map) throw new NotFoundException(`City "${slug}" has no map`);
+    return { image: map.image, version: city.mapVersion };
+  }
+
   async create(dto: SaveCityDto) {
     this.assertTargetYearInFuture(dto.targetYear);
     const slug = slugify(dto.name) || `city-${randomUUID().slice(0, 8)}`;
     try {
-      return await this.cities.save(this.cities.create({ ...dto, slug }));
+      return await this.save(this.cities.create({ slug }), dto);
     } catch (error) {
       if (isUniqueViolation(error)) {
         throw new ConflictException(
@@ -50,7 +60,21 @@ export class CitiesService {
   async update(slug: string, dto: SaveCityDto) {
     this.assertTargetYearInFuture(dto.targetYear);
     const city = await this.findBySlug(slug);
-    return this.cities.save(this.cities.merge(city, dto));
+    return this.save(city, dto);
+  }
+
+  /** Stores the city and its map together, or neither. */
+  private save(city: City, { mapImage, ...fields }: SaveCityDto) {
+    const image = mapImage === undefined ? null : parseMapImage(mapImage);
+
+    return this.cities.manager.transaction(async (manager) => {
+      const saved = await manager.save(
+        City,
+        Object.assign(city, fields, image && { mapVersion: mapVersion(image) }),
+      );
+      if (image) await manager.save(CityMap, { cityId: saved.id, image });
+      return saved;
+    });
   }
 
   private assertTargetYearInFuture(targetYear: number) {

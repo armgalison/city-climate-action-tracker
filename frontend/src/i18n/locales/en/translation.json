@@ -42,7 +42,8 @@
     "baselineEmissionsWithUnit": "Baseline emissions (t CO₂/year)",
     "targetYear": "Target year",
     "netZeroTarget": "Net-zero target year",
-    "summary": "Baseline: {{baseline}} · Net zero by {{year}}"
+    "summary": "Baseline: {{baseline}} · Net zero by {{year}}",
+    "details": "Details"
   },
   "action": {
     "plural": "Climate actions",
@@ -119,6 +120,23 @@
     "TARGET_YEAR_NOT_IN_FUTURE": "The target year must be later than the current year.",
     "COMPLETED_ACTION_IN_FUTURE": "A completed action cannot start in the future.",
     "IMPORT_UNAVAILABLE": "Import is not available because no AI key is configured. You can still add the action by hand.",
-    "IMPORT_FAILED": "The text could not be read right now. Try again, or add the action by hand."
+    "IMPORT_FAILED": "The text could not be read right now. Try again, or add the action by hand.",
+    "INVALID_MAP_IMAGE": "The map image was not accepted. Choose the city again.",
+    "PLACES_UNAVAILABLE": "The map search is not available right now. Try again, or save the city without a map.",
+    "MAP_IMAGE_FAILED": "Part of the map did not load, so its image could not be saved. Try again."
+  },
+  "map": {
+    "title": "Map",
+    "hint": "Find the city and frame it. An image of this map is shown to the public.",
+    "search": "City to find",
+    "find": "Find",
+    "searching": "Searching…",
+    "choose": "Choose the right one",
+    "noResults": "No city was found. Check the name, or save the city without a map.",
+    "frame": "Drag the map or change the zoom. The image is saved as you see it.",
+    "wheelZoom": "Hold Ctrl or ⌘ to zoom",
+    "alt": "Map of {{name}}",
+    "none": "No map",
+    "source": "Map:"
   }
 }

@@ -1,7 +1,14 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { greenville, solar } from '@/test/fixtures';
+import { renderMapImage } from '@/features/cities/utils/renderMapImage';
+import { greenville, oslo, solar } from '@/test/fixtures';
 import { renderApp } from '@/test/renderApp';
+
+// jsdom has no canvas. The end-to-end tests draw real images.
+vi.mock(import('@/features/cities/utils/renderMapImage'), async (original) => ({
+  ...(await original()),
+  renderMapImage: vi.fn<() => Promise<string>>(),
+}));
 
 const session = { body: { email: 'admin@example.com' } };
 const actionsRoute = '/cities/greenville/actions';
@@ -168,25 +175,78 @@ describe('import from text', () => {
   });
 });
 
-it('opens the page of a new city', async () => {
+describe('new city', () => {
   const city = { ...greenville, id: 'city-2', slug: 'oslo', name: 'Oslo' };
-  renderApp('/admin/cities', {
+  const cityApi = {
     ...api,
+    'GET /places?q=oslo&language=en': { body: [oslo] },
     'POST /cities': { status: 201, body: city },
     'GET /cities/oslo': { body: city },
     'GET /cities/oslo/actions': { body: [] },
+  };
+  const fillDetails = async () => {
+    await userEvent.type(
+      screen.getByLabelText('Baseline emissions (t CO₂/year)'),
+      '500000',
+    );
+    await userEvent.type(screen.getByLabelText('Target year'), '2035');
+  };
+
+  it('takes the name and the map from the chosen place', async () => {
+    vi.mocked(renderMapImage).mockResolvedValueOnce('cG5n');
+    const { requests } = renderApp('/admin/cities', cityApi);
+
+    await userEvent.click(
+      await screen.findByRole('link', { name: 'Add a city' }),
+    );
+    await userEvent.type(await screen.findByLabelText('City to find'), 'oslo');
+    // Nothing is searched while the person types.
+    expect(requests.some(({ route }) => route.includes('/places'))).toBe(false);
+    await userEvent.keyboard('{Enter}');
+    await userEvent.click(await screen.findByLabelText('Oslo, Norway'));
+    expect(screen.getByLabelText('Name')).toHaveValue('Oslo');
+
+    await fillDetails();
+    await userEvent.click(await button('Save'));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Oslo' }),
+    ).toBeInTheDocument();
+    expect(
+      requests.find(({ route }) => route === 'POST /cities')?.body,
+    ).toEqual({
+      name: 'Oslo',
+      baselineEmissions: 500_000,
+      targetYear: 2035,
+      mapImage: 'cG5n',
+    });
   });
 
-  await userEvent.click(await button('Add a city'));
-  await userEvent.type(screen.getByLabelText('Name'), 'Oslo');
-  await userEvent.type(
-    screen.getByLabelText('Baseline emissions (t CO₂/year)'),
-    '500000',
-  );
-  await userEvent.type(screen.getByLabelText('Target year'), '2035');
-  await userEvent.click(await button('Save'));
+  it('can be saved without a map when the search is down', async () => {
+    const { requests } = renderApp('/admin/new-city', {
+      ...cityApi,
+      'GET /places?q=oslo&language=en': {
+        status: 502,
+        body: { code: 'PLACES_UNAVAILABLE' },
+      },
+    });
 
-  expect(
-    await screen.findByRole('heading', { name: 'Oslo' }),
-  ).toBeInTheDocument();
+    await userEvent.type(
+      await screen.findByLabelText('City to find'),
+      'oslo{Enter}',
+    );
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /map search is not available/,
+    );
+    await userEvent.type(screen.getByLabelText('Name'), 'Oslo');
+    await fillDetails();
+    await userEvent.click(await button('Save'));
+
+    expect(
+      await screen.findByRole('heading', { name: 'Oslo' }),
+    ).toBeInTheDocument();
+    expect(
+      requests.find(({ route }) => route === 'POST /cities')?.body,
+    ).not.toHaveProperty('mapImage');
+  });
 });

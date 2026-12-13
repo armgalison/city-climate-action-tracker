@@ -12,6 +12,9 @@ const envSchema = z.object({
   DB_USER: z.string().min(1),
   DB_PASSWORD: z.string().min(1),
   DB_NAME: z.string().min(1),
+  // OpenStreetMap search. Its usage policy asks for both to be configurable.
+  NOMINATIM_URL: z.url().default('https://nominatim.openstreetmap.org'),
+  OSM_USER_AGENT: z.string().min(1).default('city-climate-action-tracker/0.1'),
   JWT_SECRET: z.string().min(32),
   // An empty value in .env means "not configured".
   ANTHROPIC_API_KEY: z

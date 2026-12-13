@@ -1,4 +1,4 @@
-import { IsInt, IsString, Length, Max, Min } from 'class-validator';
+import { IsInt, IsOptional, IsString, Length, Max, Min } from 'class-validator';
 import { MAX_TONS, MAX_YEAR, MIN_YEAR } from '../../../shared/limits.js';
 import { Trim } from '../../../shared/trim.decorator.js';
 
@@ -18,4 +18,9 @@ export class SaveCityDto {
   @Min(MIN_YEAR)
   @Max(MAX_YEAR)
   targetYear: number;
+
+  /** A PNG in base64. Without it, the city keeps the map it has. */
+  @IsOptional()
+  @IsString()
+  mapImage?: string;
 }

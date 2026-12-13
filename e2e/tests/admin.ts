@@ -10,12 +10,11 @@ export async function signIn(page: Page) {
 
 /** Signs in and creates a city, so each test changes only its own data. */
 export async function createCity(page: Page, name: string, baseline: number) {
-  await page.goto('/admin/cities');
+  await page.goto('/admin/new-city');
   await signIn(page);
-  await page.getByRole('button', { name: 'Add a city' }).click();
-  await page.getByLabel('Name').fill(name);
+  await page.getByLabel('Name', { exact: true }).fill(name);
   await page.getByLabel('Baseline emissions').fill(String(baseline));
   await page.getByLabel('Target year').fill('2100');
   await page.getByRole('button', { name: 'Save' }).click();
-  await page.getByRole('heading', { name }).waitFor();
+  await page.getByRole('heading', { name, exact: true }).waitFor();
 }
