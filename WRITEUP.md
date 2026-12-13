@@ -19,9 +19,17 @@
 
 > DRAFT, rewrite in your own words.
 
+**The LLM layer**
+
 - **What it proposed:** its own `ActionExtractor` interface with a fake implementation around the LLM.
 - **How I caught it:** I knew that NestJS had published an official AI module, and I sent it the documentation.
 - **What we did instead:** used `@nestjs/ai`, which already has structured output, retries and a fake model for tests. The custom layer was never written.
+
+**Dependency versions**
+
+- **What it did:** added dependencies with version ranges (`^`, `~`), the npm default, so an update could arrive without review.
+- **How I caught it:** I reviewed the `package.json` files.
+- **What we did instead:** pinned every version, and added a rule to [AGENTS.md](AGENTS.md): new dependencies are pinned, and no version changes without my approval.
 
 ## 4. Session structure
 

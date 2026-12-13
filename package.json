@@ -31,11 +31,11 @@
     "db:seed": "npm run seed -w backend"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "prettier": "^3.10.2",
-    "typescript": "~6.0.3"
+    "concurrently": "10.1.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3"
   },
   "scarfSettings": {
     "enabled": false

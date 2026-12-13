@@ -18,6 +18,12 @@ Write everything in English: code, comments, docs, commits and test names. Portu
 
 `npm run format:check && npm run lint && npm run typecheck && npm test && npm run build` passes from the root. A backend change also passes `npm run test:api`, and a change to a user flow passes `npm run test:e2e`; both need the database running.
 
+## Dependencies
+
+- Pin every dependency to an exact version (`1.2.3`), in `dependencies` and `devDependencies` of every workspace. `.npmrc` makes `npm install <package>` do it; write the exact version when you edit a `package.json` by hand.
+- A new dependency, and any version change, patch included, needs the project owner's approval first. Say what changes and why, then wait. This covers `npm update`, `npm audit fix` and regenerating `package-lock.json`.
+- Install with `npm ci`, which follows the lockfile. Commit `package-lock.json` with the `package.json` that it belongs to.
+
 ## Product rules
 
 These are agreed with the project owner. The API enforces them; the forms repeat the validation for quick feedback.

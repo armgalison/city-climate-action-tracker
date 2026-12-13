@@ -10,7 +10,7 @@ A web app where a city's climate team manages its climate actions and the public
 ## Run it
 
 ```bash
-npm install
+npm ci
 cp .env.example .env
 npm run db:up
 npm run db:migrate
