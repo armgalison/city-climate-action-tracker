@@ -1,0 +1,12 @@
+{
+  "appName": "Monitor de Ações Climáticas",
+  "language": "Idioma",
+  "home": {
+    "title": "Progresso climático das cidades",
+    "description": "Acompanhe como as cidades reduzem suas emissões rumo à neutralidade de carbono."
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "backHome": "Voltar à página inicial"
+  }
+}

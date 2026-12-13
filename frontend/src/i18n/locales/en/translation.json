@@ -1,0 +1,12 @@
+{
+  "appName": "City Climate Action Tracker",
+  "language": "Language",
+  "home": {
+    "title": "City climate progress",
+    "description": "Follow how cities are cutting their emissions on the way to net zero."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to the home page"
+  }
+}

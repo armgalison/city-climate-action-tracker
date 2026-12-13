@@ -1,0 +1,77 @@
+# City Climate Action Tracker
+
+City Admins maintain cities and their climate actions. Public Viewers follow each city's progress toward net zero. The project answers a time-boxed hiring exercise (about 4 hours), so prefer the smallest design that is easy to explain.
+
+npm workspaces: `backend/` (NestJS 12, Fastify, TypeORM, PostgreSQL), `frontend/` (React, Vite, React Router, Tailwind, i18next), `e2e/` (Playwright). `database/` holds the Docker Compose file.
+
+Before naming anything in the domain, read `CONTEXT.md`: code, API and UI use its terms. To run or reset the database, read `database/README.md`.
+
+## Language
+
+Write everything in English: code, comments, docs, commits and test names. Portuguese appears only in `frontend/src/i18n/locales/pt-BR/`.
+
+## Definition of done
+
+`npm run format:check && npm run lint && npm run typecheck && npm test && npm run build` passes from the root. When behaviour crosses the API or the UI, `npm run test:e2e` passes too.
+
+## Product rules
+
+These are agreed with the project owner. Some are not implemented yet.
+
+**Progress**
+
+- `projected(year) = max(0, baseline − annual reductions of the actions effective by that year)`. There is no emissions growth.
+- An action is effective from its start year. A `planned` action is effective from next year at the earliest, because it cannot have reduced anything yet.
+- A city is on track (green) only when its projected emissions are zero in the target year. Otherwise it is off track (red), and the UI shows the gap.
+- The projection runs from the current year to the target year.
+- The dashboard shows total reductions against the baseline, split by sector and by status.
+- Reference case: in 2026, Greenville projects 435,000 t for 2026 and 372,000 t for 2027 to 2035, so it is off track.
+
+**Validation**
+
+- Baseline emissions and annual reduction are greater than zero.
+- The target year is later than the current year when saved.
+- A `completed` action cannot start in the future.
+- A `planned` action may have a past start year. The sample data has one.
+
+**Access**
+
+- One seeded City Admin manages every city. Reading is public; writing needs a session.
+- The session is a JWT in an `httpOnly`, `SameSite=Lax` cookie that lasts 8 hours, with no refresh token.
+- Cities can be created and edited. Deleting a city is out of scope.
+
+**Import from free text**
+
+- The LLM returns an action draft. The admin reviews and edits it, and only then is it saved through the normal create endpoint.
+- A fact missing from the text stays `null` and the form highlights it. The model never estimates a number.
+- Without `ANTHROPIC_API_KEY` the app runs, and only the import reports that it is unavailable.
+
+**Routes**: `/` (cities), `/cities/:slug` (dashboard), `/login`, `/admin/cities`, `/admin/cities/:slug`.
+
+**Seed**: the admin (credentials from the environment), Greenville from the exercise (off track) and a clearly fictional city that is on track.
+
+## Backend
+
+- `core/` is app-wide infrastructure (environment, database, LLM), imported once by `AppModule`. `shared/` holds stateless services that several features reuse; a feature imports `SharedModule` to get them. `modules/<feature>/` follows the Nest feature-module layout: controller, service, `dto/`, `entities/`.
+- Business rules go in pure functions or classes inside their feature module, tested without Nest or a database.
+- Packages are ESM: relative imports end in `.js`.
+- Read the environment through `EnvService`. Declare new variables in `core/config/env.ts` and `.env.example`.
+- Get the current year from `ClockService`, so tests can pin it.
+- `class-validator` validates HTTP DTOs. Zod validates the LLM output and the environment.
+- Every schema change is a migration: `npm run migration:generate -w backend -- src/database/migrations/<Name>`. The TypeORM CLI reads the compiled `dist/`, so use the npm scripts, which build first.
+- Call the LLM with `AiService` from `@nestjs/ai`. Tests use `FakeModel` from `@nestjs/ai/testing`; a running app never uses a fake.
+
+## Frontend
+
+- Feature-based structure: `features/<name>/{components,hooks,services,types}` with a public `index.ts`. Create a folder when it gets its first file.
+- `components/ui/` is generic; `components/shared/` knows this app; `pages/` only compose features.
+- Components never fetch: component → hook (TanStack Query) → service → `apiClient`.
+- Use function declarations, `type` over `interface`, and `@/` imports across folders.
+- TanStack Query holds server state and React Hook Form with Zod holds form state. Add no global store.
+- Every visible string goes through `t()`, with the key in both locale files.
+- The browser calls `/api` on its own origin, through the Vite proxy in development.
+
+## Gotchas
+
+- TypeScript stays on 6.0: `typescript-eslint` does not support 7 yet.
+- If `/api` answers something odd, another program may own `API_PORT`. Change it in `.env`.
