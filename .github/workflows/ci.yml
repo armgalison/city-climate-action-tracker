@@ -4,12 +4,20 @@ on:
   push:
     branches: [main]
   pull_request:
+    # The first three are the defaults. The last one is a draft that becomes ready.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
 
+# A new commit in a pull request replaces the run of the previous one.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   quality:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +33,7 @@ jobs:
       - run: npm run build
 
   integration:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,3 +52,18 @@ jobs:
         with:
           name: playwright-report
           path: e2e/playwright-report
+
+  # The check that branch protection requires. GitHub counts a skipped job as
+  # passed, so this one always runs and fails unless every test really passed.
+  tests-passed:
+    if: ${{ always() }}
+    needs: [quality, integration]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          QUALITY: ${{ needs.quality.result }}
+          INTEGRATION: ${{ needs.integration.result }}
+        run: |
+          echo "quality: $QUALITY, integration: $INTEGRATION"
+          echo "A draft skips the tests. They run when it is ready for review."
+          [ "$QUALITY" = success ] && [ "$INTEGRATION" = success ]
