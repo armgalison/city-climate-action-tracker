@@ -2,31 +2,81 @@
 
 A web app where a city's climate team manages its climate actions and the public follows progress toward net zero.
 
-## Requirements
+## Run it for the first time
 
-- Node.js 22 or later (developed on 24)
-- Docker with the Compose plugin
+You need:
 
-## Run it
+- [Node.js](https://nodejs.org) 22 or later (developed on 24)
+- [Docker](https://docs.docker.com/get-started/get-docker/) with the Compose plugin, running
+- The free ports 5173 (web app), 3333 (API) and 5433 (database)
+
+Run every command from the root of the repository.
+
+1. **Install the dependencies**, in the exact versions of the lockfile:
+
+   ```bash
+   npm ci
+   ```
+
+2. **Create your settings.** The defaults work as they are:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   To try the free-text import, set `ANTHROPIC_API_KEY` in `.env`. Everything else works without it.
+
+3. **Start the database.** The first time, Docker downloads PostgreSQL:
+
+   ```bash
+   npm run db:up
+   ```
+
+4. **Create the tables:**
+
+   ```bash
+   npm run db:migrate
+   ```
+
+5. **Add the sample data**, two cities and a City Admin:
+
+   ```bash
+   npm run db:seed
+   ```
+
+6. **Start the API and the web app**, and leave this terminal open:
+
+   ```bash
+   npm run dev
+   ```
+
+7. **Check that it works.** Open http://localhost:5173: Greenville is off track and Exampleville is on track. Then choose **City Admin** and sign in with `admin@example.com` and `climate-admin`.
+
+| Address                        | What it is           |
+| ------------------------------ | -------------------- |
+| http://localhost:5173          | Web app              |
+| http://localhost:3333/api/docs | Interactive API docs |
+
+The sample cities have no map yet. To add one, sign in, open the city and choose **Edit city**. The search and the maps come from OpenStreetMap and need internet access, but no key. See [Maps](#maps) before you use them beyond local development.
+
+### The next times
 
 ```bash
-npm ci
-cp .env.example .env
 npm run db:up
-npm run db:migrate
-npm run db:seed
 npm run dev
 ```
 
-Open http://localhost:5173. The API runs on http://localhost:3333/api, with interactive docs at http://localhost:3333/api/docs.
+`Ctrl+C` stops the app, and `npm run db:down` stops the database and keeps its data. After you pull new code, run `npm ci` and `npm run db:migrate` first.
 
-The seed creates two cities and a City Admin, `admin@example.com` with the password `climate-admin`. Change them with `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`.
+### If something goes wrong
 
-To use the free-text import, set `ANTHROPIC_API_KEY` in `.env`. Everything else works without it.
+- **Docker does not answer:** start Docker and run `npm run db:up` again.
+- **A port is already in use:** for the API or the database, change `API_PORT` or `DB_PORT` in `.env` and run the command again. The web app always uses 5173, so stop the program that holds it.
+- **The page opens but shows no cities:** open http://localhost:3333/api/health. If it does not answer `{"status":"ok"}`, check the API messages in the terminal and that the database is running.
+- **A table does not exist, or the sign-in fails:** run `npm run db:migrate` and `npm run db:seed`. The seed also sets the admin's password to the `ADMIN_PASSWORD` in `.env`.
+- **Start again from zero:** `npm run db:reset` **deletes all data**. Then repeat steps 4 and 5.
 
-The city search and the maps come from OpenStreetMap and need internet access, but no key. See [Maps](#maps) before you use them beyond local development.
-
-If a port is already in use, change `API_PORT` or `DB_PORT` in `.env`.
+[database/README.md](database/README.md) has more about the database.
 
 ## Check it
 
