@@ -26,7 +26,9 @@
     "db:up": "docker compose --env-file .env -f database/docker-compose.yml up -d --wait",
     "db:down": "docker compose --env-file .env -f database/docker-compose.yml down",
     "db:reset": "docker compose --env-file .env -f database/docker-compose.yml down -v && npm run db:up",
-    "db:migrate": "npm run migration:run -w backend"
+    "db:migrate": "npm run migration:run -w backend",
+    "test:api": "npm run test:api -w backend",
+    "db:seed": "npm run seed -w backend"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

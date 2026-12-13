@@ -2,7 +2,7 @@
 
 A web app where a city's climate team manages its climate actions and the public follows progress toward net zero.
 
-> **Status:** project skeleton. The features are not implemented yet.
+> **Status:** the API is complete. The web app is still a shell.
 
 ## Requirements
 
@@ -16,10 +16,13 @@ npm install
 cp .env.example .env
 npm run db:up
 npm run db:migrate
+npm run db:seed
 npm run dev
 ```
 
 Open http://localhost:5173. The API runs on http://localhost:3333/api, and `GET /api/health` confirms that it reaches the database.
+
+The seed creates two cities and a City Admin, `admin@example.com` with the password `climate-admin`. Change them with `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`.
 
 To use the free-text import, set `ANTHROPIC_API_KEY` in `.env`. Everything else works without it.
 
@@ -34,9 +37,26 @@ npm run typecheck
 npm test
 npm run build
 
+npm run test:api                  # needs the database running, uses its own test database
 npx playwright install chromium   # first time only
 npm run test:e2e                  # needs the database running
 ```
+
+## API
+
+All paths start with `/api`. Reading is public; the other routes need the session cookie that the login sets.
+
+| Route                                     | Purpose                                              |
+| ----------------------------------------- | ---------------------------------------------------- |
+| `POST /auth/login`, `POST /auth/logout`   | Start and end the admin session                      |
+| `GET /auth/me`                            | The signed-in admin                                  |
+| `GET /cities`, `GET /cities/:slug`        | Cities (public)                                      |
+| `POST /cities`, `PUT /cities/:slug`       | Create and edit a city                               |
+| `GET /cities/:slug/progress`              | Projection, breakdowns and on-track verdict (public) |
+| `GET /cities/:slug/actions`               | Climate actions (public)                             |
+| `POST /cities/:slug/actions`              | Add a climate action                                 |
+| `PUT`, `DELETE /cities/:slug/actions/:id` | Edit and remove a climate action                     |
+| `POST /action-drafts`                     | Extract an action draft from `{ "text": "…" }`       |
 
 ## Layout
 

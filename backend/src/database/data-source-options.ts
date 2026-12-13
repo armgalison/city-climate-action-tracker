@@ -1,15 +1,20 @@
-import { join } from 'node:path';
 import type { DataSourceOptions } from 'typeorm';
 import type { Env } from '../core/config/env.js';
+import { AdminUser } from '../modules/auth/entities/admin-user.entity.js';
+import { City } from '../modules/cities/entities/city.entity.js';
+import { ClimateAction } from '../modules/climate-actions/entities/climate-action.entity.js';
+import { InitialSchema1797186757551 } from './migrations/1797186757551-InitialSchema.js';
 
 type DatabaseEnv = Pick<
   Env,
   'DB_HOST' | 'DB_PORT' | 'DB_USER' | 'DB_PASSWORD' | 'DB_NAME'
 >;
 
-const root = join(import.meta.dirname, '..');
-
-/** One definition for the running app and the TypeORM CLI. */
+/**
+ * One definition for the app, the TypeORM CLI, the seed and the tests.
+ * Entities and migrations are listed by hand because file globs would load
+ * TypeScript sources outside the test runner.
+ */
 export function buildDataSourceOptions(env: DatabaseEnv): DataSourceOptions {
   return {
     type: 'postgres',
@@ -18,8 +23,8 @@ export function buildDataSourceOptions(env: DatabaseEnv): DataSourceOptions {
     username: env.DB_USER,
     password: env.DB_PASSWORD,
     database: env.DB_NAME,
-    entities: [join(root, 'modules/**/*.entity.{js,ts}')],
-    migrations: [join(root, 'database/migrations/*.{js,ts}')],
+    entities: [AdminUser, City, ClimateAction],
+    migrations: [InitialSchema1797186757551],
     synchronize: false,
   };
 }

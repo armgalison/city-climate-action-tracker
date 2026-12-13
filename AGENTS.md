@@ -12,11 +12,11 @@ Write everything in English: code, comments, docs, commits and test names. Portu
 
 ## Definition of done
 
-`npm run format:check && npm run lint && npm run typecheck && npm test && npm run build` passes from the root. When behaviour crosses the API or the UI, `npm run test:e2e` passes too.
+`npm run format:check && npm run lint && npm run typecheck && npm test && npm run build` passes from the root. A backend change also passes `npm run test:api`, and a change to a user flow passes `npm run test:e2e`; both need the database running.
 
 ## Product rules
 
-These are agreed with the project owner. Some are not implemented yet.
+These are agreed with the project owner. The API enforces them; the web app is not built yet.
 
 **Progress**
 
@@ -58,7 +58,10 @@ These are agreed with the project owner. Some are not implemented yet.
 - Read the environment through `EnvService`. Declare new variables in `core/config/env.ts` and `.env.example`.
 - Get the current year from `ClockService`, so tests can pin it.
 - `class-validator` validates HTTP DTOs. Zod validates the LLM output and the environment.
-- Every schema change is a migration: `npm run migration:generate -w backend -- src/database/migrations/<Name>`. The TypeORM CLI reads the compiled `dist/`, so use the npm scripts, which build first.
+- Every schema change is a migration: `npm run migration:generate -w backend -- src/database/migrations/<Name>`. The TypeORM CLI reads the compiled `dist/`, so use the npm scripts, which build first. List each new entity and migration in `database/data-source-options.ts`.
+- Every route needs a session unless it is marked `@Public()`.
+- An error that the UI explains to the user has a code from `shared/errors/api-errors.ts`.
+- `test/` boots the whole API against PostgreSQL, in a database that it drops and recreates. The year is pinned to 2026.
 - Call the LLM with `AiService` from `@nestjs/ai`. Tests use `FakeModel` from `@nestjs/ai/testing`; a running app never uses a fake.
 
 ## Frontend

@@ -12,14 +12,18 @@
     "test:watch": "vitest",
     "migration:generate": "npm run build && typeorm migration:generate -d dist/database/data-source.js --esm",
     "migration:run": "npm run build && typeorm migration:run -d dist/database/data-source.js",
-    "migration:revert": "npm run build && typeorm migration:revert -d dist/database/data-source.js"
+    "migration:revert": "npm run build && typeorm migration:revert -d dist/database/data-source.js",
+    "test:api": "vitest run --config vitest.config.api.ts",
+    "seed": "npm run build && node dist/database/run-seed.js"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.120",
+    "@fastify/cookie": "^11.1.5",
     "@nestjs/ai": "^1.0.0",
     "@nestjs/common": "^12.6.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
+    "@nestjs/jwt": "^12.0.5",
     "@nestjs/platform-fastify": "^12.6.3",
     "@nestjs/resilience": "^1.0.0",
     "@nestjs/typeorm": "^12.0.3",
@@ -37,6 +41,7 @@
     "@nestjs/schematics": "^12.0.17",
     "@nestjs/testing": "^12.6.3",
     "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }

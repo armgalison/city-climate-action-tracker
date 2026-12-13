@@ -4,6 +4,7 @@ const required = {
   DB_USER: 'climate',
   DB_PASSWORD: 'secret',
   DB_NAME: 'climate_tracker',
+  JWT_SECRET: 'a-secret-with-at-least-32-characters',
 };
 
 describe('parseEnv', () => {

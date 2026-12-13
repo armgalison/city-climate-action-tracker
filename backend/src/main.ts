@@ -11,5 +11,5 @@ const app = await NestFactory.create<NestFastifyApplication>(
   AppModule,
   new FastifyAdapter(),
 );
-configureApp(app);
+await configureApp(app);
 await app.listen(app.get(EnvService).get('API_PORT'), '0.0.0.0');
