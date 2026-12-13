@@ -9,15 +9,11 @@
 
 ## 2. A moment where AI saved time
 
-> DRAFT, rewrite in your own words.
-
 - **Prompt:** the exercise, my stack, the folder-structure guide and the instruction to question me before building.
 - **Result:** two rounds of questions that found gaps in the exercise before any code. "On track" is undefined, and the sample data has planned actions whose start year has passed.
 - **Why it was good:** the rule was settled on paper, with Greenville's expected numbers, and those numbers became the first test.
 
 ## 3. A moment where I corrected the AI
-
-> DRAFT, rewrite in your own words.
 
 **The LLM layer**
 
