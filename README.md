@@ -80,4 +80,4 @@ To use other servers, change `NOMINATIM_URL` and `VITE_TILE_URL` in `.env`. The 
 | `e2e/`      | Playwright tests                                           |
 | `database/` | Docker Compose file and [instructions](database/README.md) |
 
-[WRITEUP.md](WRITEUP.md) describes the workflow and the [deployment plan](docs/deployment-plan.md). [docs/adr](docs/adr) explains the decisions that may surprise you. [CONTEXT.md](CONTEXT.md) defines the domain terms. [AGENTS.md](AGENTS.md) holds the conventions and product rules.
+[WRITEUP.md](WRITEUP.md) describes the workflow and the [deployment plan](docs/deployment-plan.md). The [GPC inventory plan](docs/gpc-inventory-plan.md) is the proposed next phase. [docs/adr](docs/adr) explains the decisions that may surprise you. [CONTEXT.md](CONTEXT.md) defines the domain terms. [AGENTS.md](AGENTS.md) holds the conventions and product rules.

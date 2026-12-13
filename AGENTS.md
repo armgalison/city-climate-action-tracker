@@ -6,6 +6,8 @@ npm workspaces: `backend/` (NestJS 12, Fastify, TypeORM, PostgreSQL), `frontend/
 
 `docs/adr/` explains the decisions that look odd: the on-track rule, the absence of DDD layers, the session cookie and the city map. Read the relevant one before changing any of them.
 
+`docs/gpc-inventory-plan.md` plans the next phase, yearly emission inventories based on the GPC. None of it is built, and its decisions need the project owner's confirmation first.
+
 Before naming anything in the domain, read `CONTEXT.md`: code, API and UI use its terms. To run or reset the database, read `database/README.md`.
 
 ## Language

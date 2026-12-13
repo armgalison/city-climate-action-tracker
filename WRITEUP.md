@@ -45,7 +45,7 @@
 - **Import:** several actions from one document, with the source sentence shown beside each field, and an evaluation set for the prompt.
 - **Projection:** emissions growth, actions that ramp up over time, and the uncertainty of planned actions.
 - **Maps:** a provider with a service agreement.
-- **As a product:** reuse CityCatalyst's inventories as the baseline instead of typing it.
+- **Next phase:** yearly inventories based on the GPC, the standard that CityCatalyst uses, instead of one typed baseline ([plan](docs/gpc-inventory-plan.md)).
 
 ## 7. Deployment
 
